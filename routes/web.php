@@ -7,12 +7,14 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PenerbitController;
 
 Route::get('/', function () {
-    return redirect('/kategori');
+    return redirect('/buku');
 });
 
-Route::resource('kategori', KategoriController::class);
-Route::resource('penerbit', PenerbitController::class);
-Route::resource('buku', BukuController::class);
+Route::middleware(['auth'])->group(function() {
+    Route::resource('kategori', KategoriController::class);
+    Route::resource('penerbit', PenerbitController::class);
+    Route::resource('buku', BukuController::class);
+});
 
 // ROUTE AUTH
 Route::get('/login', [AuthManualController::class, 'index'])->name('login');

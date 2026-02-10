@@ -13,6 +13,18 @@
 
     <div class="container">
         <h1>Manajemen Data Buku</h1>
+        @if (Auth::check())
+        <div style="text-align: center; margin-bottom: 10px;">
+            <p>Anda login sebagai <strong>{{ Auth::user()->name }}</strong></p>
+            <br>
+            <form action="{{ route('logoutProses') }}" method="post">
+                @csrf
+                <button class="tombol" type="submit">
+                    Logout
+                </button>
+            </form>
+        </div>
+        @endif
         <div class="nav">
             <ul>
                 <li>
